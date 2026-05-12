@@ -16,7 +16,7 @@ field_of_view: f32,
 aspect_ratio: f32,
 ```
 
-For rotation I use good ol' euler angles. Though I skip the roll, because who needs that, am-i-right?
+For rotation I use good ol' [euler angles](https://en.wikipedia.org/wiki/Euler_angles). Though I skip the roll, because who needs that, am-i-right?
 
 ```
 yaw: f32,
