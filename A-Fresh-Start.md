@@ -1,0 +1,1 @@
+Today I took on the task of redoing most of the code from scratch. We will see how it goes.
