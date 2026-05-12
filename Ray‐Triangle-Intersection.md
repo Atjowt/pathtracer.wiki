@@ -58,3 +58,50 @@ The real Möller Trumbore algorithm does not solve this equation using a general
 ![Möller Trumbore](https://henryzxu.github.io/pathtracing-p1/images/Screen%20Shot%202019-03-12%20at%209.00.06%20PM.png)
 
 Many thanks to [henryzxu's blog post](https://henryzxu.github.io/pathtracing-p1/) for the explanation and image.
+
+The final code looks like this (also with normal calculation):
+```
+
+fn shootRayTriangle(ray: Ray, triangle: Mesh.Triangle) ?Hit {
+
+    const o = ray.origin;
+    const d = ray.direction;
+
+    const v0 = triangle.v0;
+    const v1 = triangle.v1;
+    const v2 = triangle.v2;
+
+    const a = v0.pos;
+    const b = v1.pos;
+    const c = v2.pos;
+
+    const ab = b.sub(a);
+    const ac = c.sub(a);
+
+    const s = o.sub(a);
+    const s1 = d.cross(ac);
+    const s2 = s.cross(ab);
+
+    const fac = 1.0 / s1.dot(ab);
+
+    const t = fac * s2.dot(ac);
+
+    if (t <= 0.0) return null;
+
+    const b1 = fac * s1.dot(s);
+
+    if (b1 < 0.0) return null;
+
+    const b2 = fac * s2.dot(d);
+    if (b2 < 0.0) return null;
+
+    if (b1 + b2 > 1.0) return null;
+
+    const n = ab.cross(ac).normalize();
+
+    return .{
+        .distance = t,
+        .normal = if (d.dot(n) < 0.0) n else n.negate(),
+    };
+}
+```
