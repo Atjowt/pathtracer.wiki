@@ -38,3 +38,10 @@ pub fn forward(camera: Camera) Vec3 {
     };
 }
 ```
+
+Using the forward vector I can get the right vector, by making a small assumption that `world_up` will always be the up of the camera. This is common in first person-style cameras, which omit roll:
+```
+pub fn right(camera: Camera) Vec3 {
+    return camera.forward().cross(world_up).normalize();
+}
+``` 
