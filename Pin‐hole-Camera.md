@@ -16,9 +16,25 @@ field_of_view: f32,
 aspect_ratio: f32,
 ```
 
-For rotation I use good ol' euler angles. Though I skip roll to make things simpler (because who needs it, right?):
+For rotation I use good ol' euler angles. Though I skip the roll, because who needs that, am-i-right?
 
 ```
 yaw: f32,
 pitch: f32,
+```
+
+I can then calculate the forward vector of the camera using [spherical coordinates](https://en.wikipedia.org/wiki/Spherical_coordinate_system), keeping in mind my non-standard use of coordinate system:
+
+```
+pub fn forward(camera: Camera) Vec3 {
+    const cos_yaw = @cos(camera.yaw);
+    const sin_yaw = @sin(camera.yaw);
+    const sin_pitch = @sin(camera.pitch);
+    const cos_pitch = @cos(camera.pitch);
+    return .{
+        .x = cos_yaw * cos_pitch,
+        .y = sin_yaw * cos_pitch,
+        .z = sin_pitch,
+    };
+}
 ```
